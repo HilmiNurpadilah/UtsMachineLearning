@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Prediksi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #020617;
+            --card: #020617;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.12);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --success: #22c55e;
+            --danger: #fb7185;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0, #020617 45%, #000 100%);
+            color: var(--text);
+            padding: 1.5rem;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 720px;
+        }
+
+        .card {
+            position: relative;
+            background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.22), transparent 55%),
+                        radial-gradient(circle at bottom right, rgba(244, 114, 182, 0.18), transparent 55%),
+                        linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(15, 23, 42, 0.96));
+            border-radius: 1.6rem;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 2.2rem 2.1rem 2rem;
+            box-shadow:
+                0 20px 40px rgba(15, 23, 42, 0.75),
+                0 0 0 1px rgba(15, 23, 42, 0.9);
+            overflow: hidden;
+        }
+
+        .glow-ring {
+            position: absolute;
+            inset: -40%;
+            background: conic-gradient(from 140deg, rgba(56, 189, 248, 0.3), rgba(244, 114, 182, 0.22), rgba(56, 189, 248, 0.3));
+            opacity: 0.25;
+            filter: blur(36px);
+            z-index: 0;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.7rem 0.25rem 0.35rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .badge-dot {
+            width: 0.65rem;
+            height: 0.65rem;
+            border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, #e0f2fe 0, #38bdf8 45%, #0ea5e9 100%);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.32);
+        }
+
+        .header {
+            margin-top: 1.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .title-block h2 {
+            font-size: clamp(1.5rem, 2vw + 1rem, 2rem);
+            letter-spacing: -0.03em;
+        }
+
+        .title-block p {
+            margin-top: 0.4rem;
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .chip {
+            padding: 0.28rem 0.7rem;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+
+        .chip span {
+            color: #a5b4fc;
+        }
+
+        .result-wrapper {
+            margin-top: 1.8rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 720px) {
+            .card {
+                padding: 1.8rem 1.4rem 1.6rem;
+                border-radius: 1.2rem;
+            }
+
+            .result-wrapper {
+                grid-template-columns: minmax(0, 1fr);
+            }
+        }
+
+        .result-main {
+            background: rgba(15, 23, 42, 0.96);
+            border-radius: 1.1rem;
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            padding: 1.1rem 1.15rem;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .result-value {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .result-pill {
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: radial-gradient(circle at top, rgba(56, 189, 248, 0.3), transparent 65%);
+            color: #e0f2fe;
+        }
+
+        .result-description {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .result-description strong {
+            color: #e5e7eb;
+            font-weight: 500;
+        }
+
+        .context-box {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 1.1rem;
+            border: 1px dashed rgba(148, 163, 184, 0.55);
+            padding: 1rem 1.05rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .context-box ul {
+            margin-top: 0.4rem;
+            padding-left: 1.1rem;
+        }
+
+        .context-box li {
+            margin-bottom: 0.2rem;
+        }
+
+        .footer {
+            margin-top: 1.7rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 620px) {
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.55rem 1.1rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            font-size: 0.84rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(15, 23, 42, 1);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.8);
+        }
+
+        .btn-secondary:active {
+            transform: translateY(0);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.9);
+        }
+
+        .btn-secondary span.icon {
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="card">
+            <div class="glow-ring"></div>
+            <div class="card-inner">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    Hasil Prediksi Kelulusan
+                </div>
+
+                <div class="header">
+                    <div class="title-block">
+                        <h2>Ringkasan Hasil</h2>
+                        <p>Berikut adalah hasil prediksi berdasarkan nilai yang sudah Anda masukkan.</p>
+                    </div>
+                    <div class="chip">Status model <span>· Aktif</span></div>
+                </div>
+
+                <div class="result-wrapper">
+                    <div class="result-main">
+                        <div class="result-label">Prediksi sistem</div>
+                        <div class="result-value">
+                            <div>{{ result }}</div>
+                            <div class="result-pill">Prediksi kelulusan</div>
+                        </div>
+                        <p class="result-description">
+                            <strong>Interpretasi singkat:</strong>
+                            gunakan hasil ini sebagai <em>indikator awal</em>, bukan keputusan akhir. Pertimbangkan juga faktor lain seperti keaktifan siswa, tugas harian, dan penilaian guru.
+                        </p>
+                    </div>
+
+                    <div class="context-box">
+                        Rekomendasi penggunaan:
+                        <ul>
+                            <li>Diskusikan hasil dengan siswa untuk menyusun strategi belajar.</li>
+                            <li>Fokuskan perbaikan pada nilai yang paling lemah.</li>
+                            <li>Gunakan secara berkala untuk memantau perkembangan.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div>
+                        Hasil prediksi ini tidak menggantikan penilaian profesional. Gunakan bersama data lain untuk pengambilan keputusan yang lebih adil.
+                    </div>
+                    <a href="/" class="btn-secondary">
+                        <span class="icon">←</span>
+                        Kembali ke Form Prediksi
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
